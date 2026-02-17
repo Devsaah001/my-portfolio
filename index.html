@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAAH FRANCIS TAMBA RESUME</title>
+
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: lightblue; /* The table color */
+        margin: 0;
+        padding: 40px;
+        display: flex;              /* These 3 lines center the paper on the screen */
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    /* This is the "Sheet of Paper" */
+    .container {
+        background-color: white;
+        width: 100%;
+        max-width: 700px;           /* Prevents it from getting too wide */
+        padding: 40px;
+        border-radius: 10px;        /* Rounded corners */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* A nice 3D shadow */
+    }
+
+    h1 {
+        color: #f70606;
+        text-align: center;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 20px;
+        margin-top: 0;
+    }
+
+    .bio {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-left: 5px solid #05498d; /* A stylish blue bar on the left */
+        font-size: 16px;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    /* FLEXBOX MAGIC STARTS HERE */
+    
+    .details-section {
+        display: flex;              /* This tells the children to sit Side-by-Side */
+        justify-content: space-between; /* Put space between them */
+        margin-top: 30px;
+        gap: 20px;                  /* Gap between the two columns */
+    }
+
+    .box {
+        flex: 1;                    /* Tells both boxes to take equal width */
+        background: #f0f8ff;        /* Very light blue */
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    h3 {
+        color: #05498d;
+        margin-top: 0;
+    }
+
+    button {
+        display: block;
+        width: 100%;                /* Full width button */
+        margin-top: 30px;
+        padding: 15px;
+        background-color: #f70606;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background-color: #033666;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        color: #888;
+        font-size: 10px;
+    }
+    /* This class will be added by JavaScript later */
+.dark-mode {
+    background-color: #222 !important; /* Dark Gray */
+    color: white !important;
+}
+
+.dark-mode .container {
+    background-color: #333; /* Slightly lighter gray for the card */
+    color: white;
+}
+
+.dark-mode h1, .dark-mode h3 {
+    color: #add8e6; /* Light blue text for headings */
+}/* This class will be added by JavaScript later */
+
+
+    /* Responsive Design: If looking on a phone, stack them again */
+    @media (max-width: 600px) {
+        .details-section {
+            flex-direction: column; /* Switch back to top-to-bottom on mobile */
+        }
+    }
+</style>
+</head>
+<body>
+    
+    <!-- This Main Container holds EVERYTHING -->
+    <div class="container">
+        
+        <h1>SAAH FRANCIS TAMBA</h1>
+        
+        <p class="bio">
+            I was born in Foya, Lofa County, Liberia. I came from a very poor family that was affected by the civil war in Liberia.
+            I am the third child of my parents and I have 6 siblings.
+            I attended school in Liberia and graduated in 2019 under a difficult living condition with my aunty.
+            at age 7, my dad, abandon us and my mom and my mom had to distributee all of us to different relatives and my aunty was the one who took care of me aggressively and I am very grateful to her for that. 
+            my mom born 7 childern (6girls and 1boy) and I am the third child and the only boy.
+            i want to foward myself in learning and taking my family out of poverty and i want to be a software developer in the future.
+            but now i don't have a financial support to pay for my school fees and i am hoping that i will get a scholarship to help me with my education.
+        </p>
+
+        <!-- New Section: We put the lists inside here so they can be side-by-side -->
+        <!-- REPLACE YOUR OLD details-section WITH THIS -->
+<div class="details-section">
+            
+    <!-- Box 1 -->
+    <div class="box">
+        <h3>My hobbies:</h3>
+        <ul>
+            <li>Playing Games</li>
+            <li>Learning New Skills</li>
+            <li>Chatting with AI</li>
+        </ul>
+    </div>
+
+    <!-- Box 2 -->
+    <div class="box">
+        <h3>My favorite foods:</h3>
+        <ol>
+            <li>Rice</li>
+            <li>Plantains</li>
+            <li>Eggs with fish</li>
+        </ol>
+    </div>
+
+    <!-- NEW Box 3: Dynamic Skills -->
+    <div class="box" id="skillBox">
+        <h3>Technical Skills</h3>
+        
+        <!-- The List where skills will go -->
+        <ul id="skillList">
+            <li>web developer</li>
+            <li>graphic designer</li>
+            <li>video editor</li>
+        
+        </ul>
+
+        <!-- Controls to add new ones -->
+        <input type="text" id="newSkillInput" placeholder="Add a skill..." style="width: 60%; padding: 5px;">
+        <button id="addSkillBtn" style="width: 30%; background: #05498d; color: white; padding: 5px; border: none; cursor: pointer;">Add</button>
+    </div>
+
+</div>
+
+        </div>
+<div style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 20px;">
+    <h3>Visitor Log</h3>
+    
+    <!-- Input field for the user to type -->
+    <input type="text" id="nameInput" placeholder="Type your name here..." style="padding: 10px; width: 60%;">
+    
+    <!-- Button to submit -->
+    <button id="greetBtn" style="width: 30%; display: inline-block; background-color: #05498d;">Sign In</button>
+    
+    <!-- Empty paragraph where the result will appear -->
+    <p id="greetingMessage" style="font-weight: bold; color: green;"></p>
+
+     
+    <div style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 20px;">
+    <h3>Donation Calculator (USD to LRD)</h3>
+    <p>Enter an amount in US Dollars:</p>
+    
+    <!-- Input for numbers only -->
+    <input type="number" id="usdInput" placeholder="Amount in USD" style="padding: 10px; width: 60%;">
+    
+    <!-- Button to trigger math -->
+    <button id="calcBtn" style="width: 30%; display: inline-block; background-color: #05498d;">Calculate</button>
+    
+    <!-- Result goes here -->
+    <p id="calcResult" style="font-weight: bold; font-size: 18px; color: #05498d;"></p>
+
+    
+</div>
+
+
+        <button id="myButton">Contact Me</button>
+        <button id="themeBtn">Toggle Dark Mode</button>
+        <footer>Created by Saah Francis Tamba | 2026</footer>
+    </div>
+    <script>
+    // 1. Select the button
+    // "document" means the webpage. "getElementById" looks for the ID we just made.
+    let button = document.getElementById("myButton");
+
+    // 2. Define a function (A set of instructions)
+    function showContactInfo() {
+        // This creates a popup window
+        alert("Email: tambasfrancis@gmail.com\nPhone: +231772317203");
+        
+        // This changes the text on the button!
+        button.innerText = "Check your Email!";
+        
+        // This changes the button color to Green
+        button.style.backgroundColor = "green";
+    }
+
+    // 3. Add an "Event Listener"
+    // "When the user CLICKS, run the function showContactInfo"
+    button.addEventListener("click", showContactInfo);
+
+    let themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", function() {
+        document.body.classList.toggle("dark-mode");
+    });
+    // 1. Select the new elements
+    let nameInput = document.getElementById("nameInput");
+    let greetBtn = document.getElementById("greetBtn");
+    let message = document.getElementById("greetingMessage");
+
+    // 2. Add Event Listener
+    greetBtn.addEventListener("click", function() {
+        
+        // 3. Get the value from the input box
+        let userName = nameInput.value;
+
+        // 4. Logic: Check if the box is empty
+        if (userName === "") {
+            message.innerText = "Please type a name first!";
+            message.style.color = "red";
+        } else {
+            // 5. Concatenation (Joining strings together)
+            message.innerText = "Welcome to my portfolio, " + userName + "!";
+            message.style.color = "green";
+            
+            // Optional: Clear the input box after they click
+            nameInput.value = ""; 
+        }
+    });
+    // --- CALCULATOR LOGIC ---
+
+    // 1. Select the elements
+    let usdInput = document.getElementById("usdInput");
+    let calcBtn = document.getElementById("calcBtn");
+    let calcResult = document.getElementById("calcResult");
+
+    // 2. Listen for a click
+    calcBtn.addEventListener("click", function() {
+        
+        // 3. Get the value the user typed
+        let usdAmount = usdInput.value;
+
+        // 4. Do the math (1 USD = 190 LRD)
+        let lrdAmount = usdAmount * 190;
+
+        // 5. Show the result
+        calcResult.innerText = "$" + usdAmount + " USD is equal to $" + lrdAmount + " LRD";
+    });
+    // --- SKILL MANAGER LOGIC ---
+
+    // 1. Select the elements
+    let skillInput = document.getElementById("newSkillInput");
+    let addSkillBtn = document.getElementById("addSkillBtn");
+    let skillList = document.getElementById("skillList");
+
+    // 2. Add Event Listener to the Button
+    addSkillBtn.addEventListener("click", function() {
+        
+        // 3. Get the text the user typed
+        let newSkillText = skillInput.value;
+
+        // 4. Check if it's empty
+        if (newSkillText !== "") {
+            
+            // 5. CREATE a new <li> tag from thin air
+            let newLi = document.createElement("li");
+            
+            // 6. PUT text inside it
+            newLi.innerText = newSkillText;
+            
+            // 7. (Optional) Add a click feature to delete it
+            // This says: "If I click this specific skill, remove it."
+            newLi.addEventListener("click", function() {
+                newLi.remove();
+            });
+            
+            // 8. Make it look like a pointer so they know they can click
+            newLi.style.cursor = "pointer";
+            newLi.title = "Click to delete";
+
+            // 9. ATTACH it to the list (<ul>)
+            skillList.appendChild(newLi);
+
+            // 10. Clear the input box for the next skill
+            skillInput.value = "";
+        } else {
+            alert("Please type a skill first!");
+        }
+    });
+</script>
+
+</body>
+</html>
